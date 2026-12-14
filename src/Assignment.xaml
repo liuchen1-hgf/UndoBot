@@ -1,20 +1,20 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="UndoBot  /  准备 AI 任务" Width="860" Height="670" MinWidth="780" MinHeight="565" WindowStartupLocation="CenterOwner"
- FontFamily="Microsoft YaHei UI" FontSize="13" Background="#F1F6F4" Foreground="#173F39" UseLayoutRounding="True">
+ FontFamily="Microsoft YaHei UI" FontSize="13" Background="#F3F5FC" Foreground="#182442" UseLayoutRounding="True">
  <Grid Margin="24,20">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Margin="0,0,0,8">
-    <TextBlock Name="Total" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#55746E"/>
+    <TextBlock Name="Total" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#536281"/>
     <TextBlock Text="这次交给 AI 哪些文件？" FontSize="21" FontWeight="Bold"/>
   </DockPanel>
   <StackPanel Grid.Row="1">
-   <TextBlock Name="Source" Foreground="#466762" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+   <TextBlock Name="Source" Foreground="#536281" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
    <DockPanel Margin="0,16">
     <TextBlock Text="任务说明  ·  可选" VerticalAlignment="Center" Margin="0,0,12,0"/>
     <TextBox Name="Goal" MaxLength="360" ToolTip="例如，压缩所有商品图并保留原尺寸。说明将保存在本地保护记录中。"/>
    </DockPanel>
   </StackPanel>
-  <Border Grid.Row="2" Padding="12" Background="White" CornerRadius="10">
+  <Border Grid.Row="2" Padding="12" Background="White" BorderThickness="1" BorderBrush="#DDE3F1" CornerRadius="10">
    <DockPanel>
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
      <TextBlock Text="快速选择" VerticalAlignment="Center" Margin="2,0,6,0"/>
@@ -28,10 +28,10 @@
     </DockPanel>
     <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
       <Button Name="Toggle" Content="取消所示" DockPanel.Dock="Right"/>
-      <TextBlock Name="Summary" VerticalAlignment="Center" Foreground="#287464" TextTrimming="CharacterEllipsis"/>
+      <TextBlock Name="Summary" VerticalAlignment="Center" Foreground="#244BDB" TextTrimming="CharacterEllipsis"/>
     </DockPanel>
     <DataGrid Name="Table" HorizontalScrollBarVisibility="Disabled" IsReadOnly="True" CanUserAddRows="False" AutoGenerateColumns="False" Background="White" BorderThickness="0" HeadersVisibility="Column"
-       RowHeight="36" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E6EEEC" AlternatingRowBackground="#F9FBFA">
+       RowHeight="36" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E5E9F4" AlternatingRowBackground="#F9FAFE">
       <DataGrid.Columns>
        <DataGridTemplateColumn Header="放入副本" Width="87" SortMemberPath="Take"><DataGridTemplateColumn.CellTemplate><DataTemplate>
         <CheckBox IsChecked="{Binding Take,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
@@ -50,12 +50,12 @@
    </DockPanel>
   </Border>
   <StackPanel Grid.Row="3" Margin="0,12">
-   <TextBlock Name="Vault" TextTrimming="CharacterEllipsis" Foreground="#506F69" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+   <TextBlock Name="Vault" TextTrimming="CharacterEllipsis" Foreground="#536281" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
    <TextBlock Text="快速选择跳过隐藏、系统、点开头和 Office 临时文件。请确认勾选范围。副本无法限定全权限程序的访问。" TextWrapping="Wrap" Foreground="#975012" Margin="0,5,0,0"/>
   </StackPanel>
-  <Border Grid.Row="4" Background="#143F39" CornerRadius="10" Padding="14,10">
+  <Border Grid.Row="4" Background="#182442" CornerRadius="10" Padding="14,10">
    <DockPanel>
-    <Button Name="Start" Content="留底并创建副本" Background="#ABEBD3" FontWeight="Bold" DockPanel.Dock="Right"/>
+    <Button Name="Start" Content="留底并创建副本" Background="#FFDA80" FontWeight="Bold" DockPanel.Dock="Right"/>
     <Button Name="Cancel" Content="取消" IsCancel="True" DockPanel.Dock="Right"/>
     <TextBlock Name="Count" Foreground="White" FontSize="14" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
    </DockPanel>

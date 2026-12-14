@@ -1,6 +1,6 @@
 # UndoBot · Windows 离线 AI 文件复核
 
-**0.11.0 预览版** · Windows x64 · 简体中文 · [English quick start](QUICKSTART.md) · [更新说明](CHANGELOG.md)
+**0.11.1 预览版** · Windows x64 · 简体中文 · [下载 Windows 便携包](https://github.com/liuchen1-hgf/UndoBot/releases/download/v0.11.1/UndoBot-0.11.1-portable.zip) · [English quick start](QUICKSTART.md) · [更新说明](CHANGELOG.md)
 
 把一份商品文案交给 AI 修改，最后只交付那份文案。旧稿、订单表和内部核价资料留在原处。
 
@@ -12,7 +12,7 @@
 
 | 想做什么 | 选择哪个入口 |
 |---|---|
-| 让 AI 处理文件夹中的部分资料 | 在首页选择文件夹，或拖到深绿色区域 |
+| 让 AI 处理文件夹中的部分资料 | 在首页选择文件夹，或拖到蓝色区域 |
 | 只想发给聊天工具几列数据 | 首页「表格复核」，可以先点「体验示例」 |
 | 继续上次工作 | 首页最近五份工作副本，或「保护记录 → 检查副本」 |
 | 已有旧版和当前目录 | 首页「比较与恢复」 |

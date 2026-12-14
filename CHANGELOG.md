@@ -1,4 +1,10 @@
-# UndoBot 0.11.0 · Windows x64 预览版
+# UndoBot 0.11.1 · Windows x64 预览版
+
+[下载便携版](https://github.com/liuchen1-hgf/UndoBot/releases/download/v0.11.1/UndoBot-0.11.1-portable.zip) · [源代码](https://github.com/liuchen1-hgf/UndoBot/tree/v0.11.1)
+
+新版首页采用机器人与文件夹插画。将文件夹拖到顶部蓝色区域就能开始。表格复核和文件恢复并排显示，最近的工作副本使用整行显示路径。选材、交付、比较与表格窗口同步更新配色。
+
+## 0.11.0
 
 把选定的文件交给 AI，完成后只取回确认的成果。支持常见 CSV 编号检查、Excel 公式变动提示和三方文件复核。
 
