@@ -1,0 +1,193 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="UndoBot  ·  AI 文件任务与交付核对" Width="1080" Height="790" MinWidth="930" MinHeight="630" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="13" Background="#F2F6F5" Foreground="#193C39" UseLayoutRounding="True">
+<Window.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Padding" Value="15,8"/><Setter Property="Margin" Value="4,0"/>
+  <Setter Property="Background" Value="#E5F0ED"/><Setter Property="Foreground" Value="#135D52"/>
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border Name="box" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Opacity" Value=".78"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="box" Property="Opacity" Value=".6"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value=".47"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox">
+  <Setter Property="Background" Value="#FBFCFC"/><Setter Property="BorderBrush" Value="#CFDDDA"/><Setter Property="Padding" Value="8,6"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Foreground" Value="#163C39"/>
+ </Style>
+ <Style TargetType="DataGridColumnHeader" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <Setter Property="Background" Value="#EAF1EF"/><Setter Property="Foreground" Value="#456561"/><Setter Property="Padding" Value="12,8"/>
+ </Style>
+ <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/></Style>
+</Window.Resources>
+<Grid Margin="28,18,28,18">
+<Grid.RowDefinitions>
+<RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+</Grid.RowDefinitions>
+<DockPanel Margin="0,0,0,16">
+ <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+  <Button Name="Mode" Content="比较与恢复" FontWeight="Bold"/>
+  <Button Name="Fork" Content="AI 工作副本" Background="#06755F" Foreground="White" FontWeight="Bold" ToolTip="选择工作目录，留底并生成一份给 AI 的独立副本"/>
+  <Button Name="AI" Content="表格复核" ToolTip="从 CSV 或 Excel 复制数据，核对任意 AI 的回复"/>
+  <Button Name="Protect" Content="保护此文件夹" ToolTip="在批量处理之前保存当前版本，相同内容共享存储"/>
+  <Button Name="Library" Content="保护记录" ToolTip="查找版本、检查损坏、管理回收站与存储位置"/>
+  <Button Name="Demo" Content="试用示例" ToolTip="使用内置的虚构表格和附件"/>
+  <Button Name="Help" Content="使用说明"/>
+ </StackPanel>
+ <StackPanel Orientation="Horizontal"><Border Background="#096957" CornerRadius="10" Width="42" Height="42"><TextBlock Text="↶" FontFamily="Segoe UI Symbol" FontSize="28" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+ <TextBlock Margin="12,0" Text="UndoBot" FontWeight="Bold" FontFamily="Segoe UI" FontSize="26" VerticalAlignment="Center"/>
+ <TextBlock Text="0.11" Foreground="#52716D" VerticalAlignment="Center"/></StackPanel>
+</DockPanel>
+
+<Grid Name="Home" Grid.Row="1" Grid.RowSpan="3">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+ <Border Name="DropZone" Background="#123F39" CornerRadius="16" Padding="32,25" AllowDrop="True">
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock Foreground="#ABDEC9" FontWeight="DemiBold" FontSize="13" Text="AI 文件任务   /   本地处理"/>
+    <TextBlock Foreground="White" FontWeight="DemiBold" FontSize="26" Margin="0,10,0,10" Text="把副本交给 AI，选好改动再交付"/>
+    <TextBlock Foreground="#D6EAE3" FontSize="14" TextWrapping="Wrap" Text="先留底，再选出本次需要的文件。完成后检查异常，结果另存到新目录。"/>
+    <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+     <Button Name="NewTask" Content="选择文件夹" Margin="0" Padding="24,12" FontSize="14" Background="#B3F0D4" FontWeight="Bold"/>
+     <TextBlock Margin="18,0,0,0" Text="也可以拖入一个本机文件夹" VerticalAlignment="Center" Foreground="#B5D4C9"/>
+    </StackPanel>
+   </StackPanel>
+   <Viewbox Grid.Column="1" Width="220" Height="156">
+    <Canvas Width="220" Height="156">
+     <Path Fill="#2E6B5F" Data="M15 40 Q15 30 25 30 H76 L92 47 H175 Q185 47 185 57 V130 H15 Z"/>
+     <Path Fill="#93C6B6" Data="M58 15 L137 5 L163 25 L175 120 L70 134 Z"/>
+     <Path Fill="#F5FBF8" Data="M89 13 H160 L179 32 V119 H89 Z"/>
+     <Path Fill="#B7D4CB" Data="M160 13 V32 H179 Z"/>
+     <Path Stroke="#80B6A3" StrokeThickness="5" Data="M103 41 H163 M103 54 H153 M103 67 H162"/>
+     <Path Fill="#59B99A" Data="M16 64 H74 L93 79 H183 Q190 79 190 86 L180 137 Q179 144 171 144 H32 Q25 144 24 137 Z"/>
+     <Path Fill="#85D5B6" Data="M16 64 H74 L93 79 H183 Q190 79 190 86 L187 96 H20 Z"/>
+     <Ellipse Canvas.Left="148" Canvas.Top="86" Height="62" Width="62" Fill="#DAF9DD" Stroke="#123F39" StrokeThickness="6"/>
+     <Path Stroke="#186D55" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M167 117 L176 126 L192 109"/>
+    </Canvas>
+   </Viewbox>
+  </Grid>
+ </Border>
+ <Grid Grid.Row="1" Margin="0,16,0,0">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="1.28*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="White" CornerRadius="14" Padding="24,20" Margin="0,0,8,0">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+     <Button Name="AllTasks" Content="全部记录" DockPanel.Dock="Right" Margin="0" Padding="12,7"/>
+     <TextBlock Text="最近的工作副本" VerticalAlignment="Center" FontWeight="Bold" FontSize="17"/>
+    </DockPanel>
+    <Grid>
+     <ListBox Name="Recent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+      <ListBox.ItemTemplate><DataTemplate>
+       <Border Padding="0,9" BorderBrush="#EDF3F1" BorderThickness="0,0,0,1">
+        <DockPanel>
+         <Button Content="继续核对" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="12,8" Margin="8,0,0,0"/>
+         <StackPanel>
+          <TextBlock Text="{Binding Title}" FontWeight="DemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding Detail}" Margin="0,4,0,0" Foreground="#58766D" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}"/>
+         </StackPanel>
+        </DockPanel>
+       </Border>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+     <StackPanel Name="NoRecent" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock Text="还没有工作副本" FontSize="16" FontWeight="DemiBold" HorizontalAlignment="Center"/>
+      <TextBlock Text="创建后可以在这里继续检查，无需重新选文件。" Margin="0,10" Foreground="#527368" TextWrapping="Wrap"/>
+     </StackPanel>
+    </Grid>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1" Margin="8,0,0,0">
+   <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+   <Border CornerRadius="14" Background="White" Padding="24,12" Margin="0,0,0,7">
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock Text="逐行核对 AI 回复" FontSize="17" FontWeight="Bold"/>
+     <TextBlock Text="只发选中的列，找出重复、漏行和无效结果。" Margin="0,6,0,12" Foreground="#517066" TextWrapping="Wrap"/>
+     <StackPanel Orientation="Horizontal">
+      <Button Name="BatchHome" Content="表格复核" Margin="0,0,8,0"/>
+      <Button Name="BatchDemo" Content="体验示例" Background="#F2F6F5"/>
+     </StackPanel>
+    </StackPanel>
+   </Border>
+   <Border Grid.Row="1" CornerRadius="14" Background="White" Padding="24,12" Margin="0,7,0,0">
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock Text="找回部分文件" FontSize="17" FontWeight="Bold"/>
+     <TextBlock Text="比较已有版本，保留后来的人工修改。" Margin="0,6,0,12" Foreground="#517066" TextWrapping="Wrap"/>
+     <Button Name="RecoverHome" HorizontalAlignment="Left" Content="比较与恢复" Margin="0"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Grid>
+<Border Name="ComparePanel" Grid.Row="1" Background="White" CornerRadius="12" Padding="20,14">
+ <StackPanel>
+ <DockPanel Margin="0,0,0,8"><TextBlock DockPanel.Dock="Right" Text="输入目录只读   ·   结果另存" Foreground="#18715E" VerticalAlignment="Center"/>
+ <TextBlock Text="选择要恢复的文件，保留其余改动" FontSize="18" FontWeight="DemiBold"/></DockPanel>
+ <Grid Name="Inputs">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="125"/><ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="128"/></Grid.ColumnDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/></Grid.RowDefinitions>
+  <TextBlock Text="操作前  ·  旧副本" VerticalAlignment="Center"/><TextBlock Text="当前  ·  交付底稿" Grid.Row="1" VerticalAlignment="Center"/><TextBlock Text="中间版  ·  可选" Grid.Row="2" VerticalAlignment="Center"/>
+  <TextBox Grid.Column="1" Name="Old" Margin="0,3,6,3" ToolTip="选择、粘贴或拖入操作前的文件夹"/>
+  <TextBox Grid.Column="1" Name="Current" Grid.Row="1" Margin="0,3,6,3" ToolTip="当前文件夹的全部文件默认带入新目录"/>
+  <TextBox Grid.Column="1" Name="Middle" Grid.Row="2" Margin="0,3,6,3" ToolTip="如有当时单独保留的版本，可识别之后的变化"/>
+  <Button Grid.Column="2" Name="PickOld" Content="浏览…" Margin="0,3,8,3"/>
+  <Button Grid.Column="2" Name="PickCurrent" Content="浏览…" Grid.Row="1" Margin="0,3,8,3"/>
+  <Button Grid.Column="2" Name="PickMiddle" Content="浏览…" Grid.Row="2" Margin="0,3,8,3"/>
+  <Button Grid.Column="3" Grid.RowSpan="2" Name="Compare" Content="开始比较" Background="#06755F" Foreground="White" FontWeight="Bold" Margin="4,3,0,3"/>
+  <Button Grid.Column="3" Grid.Row="2" Name="Reset" Content="清空目录" Margin="4,3,0,3"/>
+ </Grid>
+ </StackPanel>
+</Border>
+<DockPanel Name="CompareTools" Grid.Row="2" Margin="0,14">
+ <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+  <ComboBox Name="Filter" Width="121" VerticalContentAlignment="Center" Margin="0,0,10,0">
+   <ComboBoxItem IsSelected="True">全部变化</ComboBoxItem><ComboBoxItem>已调整</ComboBoxItem><ComboBoxItem>后续变化</ComboBoxItem><ComboBoxItem>所有文件</ComboBoxItem>
+  </ComboBox>
+  <TextBox Name="Search" Width="135" ToolTip="按路径或状态筛选"/>
+  <Button Name="Batch" Content="批选原版" ToolTip="只勾选筛选结果中可恢复的旧文件，跳过新增和锁定项"/>
+  <Button Name="UndoBatch" Content="撤销批选" Visibility="Collapsed"/>
+  <Button Name="Clear" Content="重置选择" Margin="8,0,0,0"/>
+ </StackPanel>
+ <TextBlock Name="Summary" Text="核对变化" FontSize="15" FontWeight="DemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+ <TextBlock Text="搜索" HorizontalAlignment="Right" Margin="4,0,10,0" VerticalAlignment="Center" Foreground="#55736D"/>
+</DockPanel>
+<Border Name="CompareList" Grid.Row="3" Background="White" CornerRadius="10" Padding="2">
+ <Grid>
+  <DataGrid Name="Table" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" IsReadOnly="True" AutoGenerateColumns="False" RowHeight="53" BorderThickness="0" Background="White" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E6EDEB" HeadersVisibility="Column" SelectionMode="Single" EnableRowVirtualization="True" HorizontalScrollBarVisibility="Disabled">
+   <DataGrid.Resources>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#D7EEE7"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#164F46"/>
+   </DataGrid.Resources>
+   <DataGrid.Columns>
+    <DataGridTemplateColumn Header="变化类型" Width="122" SortMemberPath="Status"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+     <TextBlock Text="{Binding Status}" Foreground="{Binding Tone}" Margin="12,0" VerticalAlignment="Center" FontWeight="DemiBold"/>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+    <DataGridTemplateColumn Header="操作前 → 当前    ·    双击对照 Excel、图片或文本" Width="*" SortMemberPath="Name"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+     <StackPanel VerticalAlignment="Center" Margin="12,0"><TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis" Foreground="#183C37"/><TextBlock Text="{Binding Details}" FontSize="11" Foreground="#607C76" Margin="0,3,0,0"/></StackPanel>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+    <DataGridTemplateColumn Header="调整交付内容" Width="164"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+     <CheckBox IsEnabled="{Binding CanChoose}" IsChecked="{Binding UseOld,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Content="{Binding Action}" VerticalAlignment="Center" Margin="12,0" Foreground="#156457" VerticalContentAlignment="Center"/>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+   </DataGrid.Columns>
+  </DataGrid>
+  <TextBlock Name="Empty" Text="拖入或选择两个目录，也可以点击右上角「试用示例」。" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#577771" FontSize="15" Margin="0,35,0,0"/>
+ </Grid>
+</Border>
+<StackPanel Grid.Row="4" Margin="0,12,0,4">
+ <ProgressBar Name="Progress" Height="3" Visibility="Collapsed" Foreground="#078371" Margin="0,0,0,6"/>
+ <DockPanel><Button Name="StopHome" DockPanel.Dock="Right" Content="取消任务" Visibility="Collapsed"/><TextBlock VerticalAlignment="Center" Name="Message" Text="只比较已保存的普通文件。没有操作前副本，就无法找回旧内容。" Foreground="#476B64" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/></DockPanel>
+</StackPanel>
+<Border Name="CompareFooter" Grid.Row="5" Background="#123F39" Padding="18,12" CornerRadius="10">
+ <DockPanel>
+ <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+  <Button Name="Cancel" Content="取消任务" Visibility="Collapsed"/>
+  <Button Name="Open" Content="查看结果" Visibility="Collapsed"/>
+  <Button Name="Preview" Content="预览清单"/>
+  <Button Name="Export" Content="生成新目录" Background="#ABEBD3" FontWeight="Bold"/>
+ </StackPanel>
+ <TextBlock Name="Count" Text="尚未生成交付清单" Foreground="White" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+ </DockPanel>
+</Border>
+</Grid></Window>

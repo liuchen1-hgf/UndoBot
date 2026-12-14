@@ -1,0 +1,10 @@
+/bin/
+/outputs/
+/.vs/
+*.partial
+*.ubtask
+__pycache__/
+/UndoBotVault/
+/UndoBot-*/
+/handoff.png
+/preview.png
